@@ -23,8 +23,7 @@ app.add_middleware(
         "http://localhost:3002",
         "http://localhost:3003",
         "http://127.0.0.1:3000",
-        "https://tutorapp-kqyj.onrender.com",
-        "https://tutorappbackend.onrender.com",
+        "https://tutorappbackend-2e56.onrender.com"
         "https://tutorapp.johishadutta.workers.dev/"
     ],
     allow_credentials=True,
