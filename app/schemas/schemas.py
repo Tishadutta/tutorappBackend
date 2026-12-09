@@ -86,7 +86,7 @@ class TeacherResponse(BaseModel):
 # Review
 class ReviewCreate(BaseModel):
     teacher_id: int
-    rating: int = Field(..., ge=1, le=5)
+    rating: float = Field(..., ge=1, le=5)
     review: Optional[str] = None
 
 

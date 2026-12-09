@@ -61,8 +61,8 @@ class Review(Base):
     
     id = Column(Integer, primary_key=True, index=True)
     student_id = Column(Integer, ForeignKey("students.id"), nullable=False)
-    teacher_id = Column(Integer, ForeignKey("teachers.id"), nullable=False)
-    rating = Column(Integer, nullable=False)
+    teacher_id = Column(Integer, ForeignKey("teachers.id"), nullable=False,index=True)
+    rating = Column(Float , nullable=False)
     review = Column(Text)
     created_at = Column(DateTime, default=datetime.utcnow)
     
@@ -75,7 +75,7 @@ class DemoRequest(Base):
     
     id = Column(Integer, primary_key=True, index=True)
     student_id = Column(Integer, ForeignKey("students.id"), nullable=False)
-    teacher_id = Column(Integer, ForeignKey("teachers.id"), nullable=False)
+    teacher_id = Column(Integer, ForeignKey("teachers.id"), nullable=False,index=True)
     status = Column(String(50), default="pending")
     created_at = Column(DateTime, default=datetime.utcnow)
     
@@ -88,7 +88,7 @@ class FavoriteTutor(Base):
     
     id = Column(Integer, primary_key=True, index=True)
     student_id = Column(Integer, ForeignKey("students.id"), nullable=False)
-    teacher_id = Column(Integer, ForeignKey("teachers.id"), nullable=False)
+    teacher_id = Column(Integer, ForeignKey("teachers.id"), nullable=False,index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     
     student = relationship("Student", back_populates="favorites")
