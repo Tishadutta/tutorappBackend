@@ -25,6 +25,7 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "https://tutorapp-kqyj.onrender.com",
         "https://tutorappbackend.onrender.com",
+        "https://tutorapp.johishadutta.workers.dev/"
     ],
     allow_credentials=True,
     allow_methods=["*"],
