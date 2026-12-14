@@ -6,14 +6,21 @@ from app.models import models
 from app.api.v1 import auth, students, teachers, reviews, demo, admin
 
 
-# Create tables
-Base.metadata.create_all(bind=engine)
+# # Create tables
+# Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="TutorConnect API",
     description="Location-based tutor finder platform",
     version="1.0.0"
 )
+@app.on_event("startup")
+def create_database_tables():
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("Database tables checked/created successfully")
+    except Exception as e:
+        print(f"Database initialization failed: {e}")
 
 # CORS middleware
 app.add_middleware(

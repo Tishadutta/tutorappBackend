@@ -8,6 +8,7 @@ engine = create_engine(
     pool_pre_ping=False,
     pool_size=10,
     max_overflow=20,
+    connect_args={"connect_timeout": 10},
     echo=False,
 )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
