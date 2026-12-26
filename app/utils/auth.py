@@ -30,11 +30,6 @@ def create_access_token(data: dict, role: str, expires_delta: Optional[timedelta
 
     to_encode.update({"exp": expire, "role": role})
 
-    print("=" * 50)
-    print("ALGORITHM:", repr(settings.ALGORITHM))
-    print("SECRET_KEY:", repr(settings.SECRET_KEY))
-    print("=" * 50)
-
     encoded_jwt = jwt.encode(
         to_encode,
         settings.SECRET_KEY,

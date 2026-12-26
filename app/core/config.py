@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     HOST: str = "0.0.0.0"
     PORT: int = 8000
     DEBUG: bool = True
+
+    OTP_HASH_SECRET: Optional[str] = None
+    RESEND_API_KEY: Optional[str] = None
+    OTP_FROM_EMAIL: Optional[str] = None
     
     # Frontend URL (for CORS)
     FRONTEND_URL: str = "http://localhost:3000"

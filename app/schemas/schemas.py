@@ -141,3 +141,15 @@ class NearbySearch(BaseModel):
     lat: float
     lng: float
     radius: float = Field(default=5, gt=0)
+
+
+# Role-bound email OTP authentication
+class SendOTPRequest(BaseModel):
+    identifier: str = Field(..., min_length=5, max_length=254)
+    role: str = Field(..., pattern="^(student|teacher)$")
+
+
+class VerifyOTPRequest(BaseModel):
+    identifier: str = Field(..., min_length=5, max_length=254)
+    otp: str = Field(..., pattern=r"^\d{6}$")
+    role: str = Field(..., pattern="^(student|teacher)$")

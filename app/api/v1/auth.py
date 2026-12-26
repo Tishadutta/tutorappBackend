@@ -3,13 +3,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.utils.cloudinary import upload_file_from_bytes
-from app.schemas.schemas import StudentRegister, TeacherRegister, Login, Token
+from app.schemas.schemas import StudentRegister, TeacherRegister, Login, Token, SendOTPRequest, VerifyOTPRequest
 from app.services.auth_service import (
     register_student,
     register_teacher as register_teacher_service,
     login
 )
 from app.utils.auth import decode_token
+from app.services.otp_service import send_otp, verify_otp
+from fastapi import Request
 from fastapi import UploadFile, File, Form
 
 
@@ -97,9 +99,35 @@ async def register_teacher(
 
 @router.post("/login")
 def user_login(login_data: Login, db: Session = Depends(get_db)):
-    """Login user"""
+    """Keep password login for admins; student and teacher sign-in is OTP-only."""
+    if login_data.role != "admin":
+        raise HTTPException(status_code=410, detail="Student and teacher sign-in now requires email OTP.")
     result = login(db, login_data)
     return Token(**result)
+
+
+
+
+@router.post("/send-otp", status_code=202)
+def request_login_otp(
+    payload: SendOTPRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    """Send a role-bound, short-lived email verification code."""
+    identifier = payload.identifier.strip().lower()
+    if "@" not in identifier or "." not in identifier.rsplit("@", 1)[-1]:
+        raise HTTPException(status_code=422, detail="A valid email address is required.")
+    return send_otp(db, identifier, payload.role, request.client.host if request.client else None)
+
+
+@router.post("/verify-otp")
+def verify_login_otp(payload: VerifyOTPRequest, db: Session = Depends(get_db)):
+    """Verify and consume a one-time code, then issue a role-bound JWT."""
+    identifier = payload.identifier.strip().lower()
+    if "@" not in identifier or "." not in identifier.rsplit("@", 1)[-1]:
+        raise HTTPException(status_code=422, detail="A valid email address is required.")
+    return verify_otp(db, identifier, payload.role, payload.otp)
 
 
 @router.post("/logout")

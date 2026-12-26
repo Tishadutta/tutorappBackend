@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.db.database import engine, Base
 from app.models import models
+from app.models import otp
 from app.api.v1 import auth, students, teachers, reviews, demo, admin
 
 
